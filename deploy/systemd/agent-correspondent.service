@@ -1,0 +1,20 @@
+[Unit]
+Description=Correspondent (weekly email brief)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# Change CHANGE_ME to the user it runs as, and the folders to yours.
+User=CHANGE_ME
+WorkingDirectory=/opt/weekly-brief
+ExecStart=/opt/weekly-brief/.venv/bin/python /opt/weekly-brief/run.py
+# Only needed if the settings file is not at ~/.config/weekly-brief/config.toml:
+# Environment=WEEKLY_BRIEF_CONFIG=/path/to/config.toml
+TimeoutStartSec=50min
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+# Where reports, logs, state and the Gmail sign-in are written.
+ReadWritePaths=/home/CHANGE_ME/.config/weekly-brief

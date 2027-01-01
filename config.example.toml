@@ -1,0 +1,117 @@
+# Example settings. The people, business and interests here are made up.
+#
+# Copy this OUTSIDE the repo and edit the copy:
+#   mkdir -p ~/.config/weekly-brief
+#   cp config.example.toml ~/.config/weekly-brief/config.toml
+# To keep it somewhere else, set WEEKLY_BRIEF_CONFIG to its full path.
+#
+# Relative paths below are taken from the folder this file is in. No secrets go in
+# this file: they stay in the files env_file and token_file name.
+
+[brief]
+# The title reads "The <name> — week ending <date>".
+name = "Crumb Brief"
+# Written into the PDF's properties.
+author = "Example Bakehouse"
+pdf_subject = "Weekly baking industry brief"
+
+[agent]
+name = "Correspondent"
+# true: emails are labelled [DRY RUN]. Set false once a couple of briefs read well.
+dry_run = true
+timezone = "Europe/London"
+window_days = 7
+reports_dir = "reports"
+logs_dir = "logs"
+state_db = "state.db"
+# Holds ANTHROPIC_API_KEY=...
+env_file = ".env"
+# Optional: every *.md in this folder is added to the prompt. Leave empty for none.
+shared_knowledge_dir = ""
+
+[model]
+name = "claude-opus-5-5"
+max_tokens = 16000
+# The API pauses long search loops; each pause costs one more request. Hard cap:
+max_continuations = 10
+# "basic" or "filtered" (filtered usually uses far fewer input tokens).
+tool_versions = "basic"
+
+[tools]
+search_max_uses = 30
+fetch_max_uses = 10
+fetch_max_content_tokens = 8000
+
+[continuity]
+previous_brief_max_chars = 16000
+covered_url_days = 28
+covered_url_limit = 80
+
+[email]
+to = "you@example.com"
+subject_prefix = ""
+# "full" = whole brief in the email body + PDF. "summary" = opening paragraph + PDF.
+body = "full"
+# Your own Google OAuth client, and where the send-only sign-in is saved.
+oauth_client_file = "oauth_client.json"
+token_file = "tokens/gmail_send.json"
+oauth_port = 8765
+api_base = "https://gmail.googleapis.com"
+
+[sources]
+# Pages the agent may open directly. Search is still how it finds most things.
+start_urls = [
+  "https://www.example.com/baking-news/",
+  "https://www.example.org/milling-weekly/",
+]
+
+# Everything below goes into the system prompt, through the gaps in prompt.md.
+
+[prompt]
+role = '''
+I am Example Bakehouse's industry correspondent. Each Monday I research the previous
+week's craft baking and flour milling news in the UK and Ireland and file one brief
+for Sam: what happened, and why it matters to the bakehouse.'''
+
+about_title = "Example Bakehouse"
+
+about = '''
+- Example Bakehouse, a made-up sourdough bakery in Exampleton. Owner: Sam Example.
+- Bakes with stoneground flour, sells from one shop and to a few cafes.
+- Sam has baked for years. Skip explainers.'''
+
+scope = '''
+1. Flour and grain supply and prices.
+2. Deck ovens, mixers, retarder-provers and other bakery equipment.
+3. Food labelling and hygiene rules.
+4. Openings, closures and takeovers among craft and chain bakeries.'''
+
+out_of_scope = '''
+Home baking recipes, diet trends and celebrity chefs. Investment advice. Anything
+other than researching and writing the brief.'''
+
+# Who the brief may be emailed to, in words. Keep it to yourself.
+reader = "Sam's own address"
+
+# When something is put first, under "## Flag".
+escalation = '''
+If something directly threatens the bakehouse's flour supply or changes a rule it must
+follow, put it first in the brief under a "## Flag" heading.'''
+
+# Shows the style for naming a source.
+source_example = "Example Milling Weekly, 2 Oct"
+
+# Ends the sentence "After each major item, one line starting **Why it matters:** ..."
+why_it_matters = "aimed at a small bakery: costs, equipment and what customers will ask for."
+
+tone = "Terse, plain, British English spelling. No hype, no preamble, no sign-off."
+
+# Edit this as things come and go. Leave empty for none.
+watch_list = '''
+# Standing watch list
+
+Report any movement on these, even small.
+
+- Stoneground and heritage-grain flour availability.
+- Energy costs for electric deck ovens.
+- Proposed changes to allergen labelling.'''

@@ -1,0 +1,22 @@
+# secrets stay on the machine that runs it
+.env
+.env.*
+*token*.json
+*credentials*.json
+client_secret*.json
+*.pem
+*.key
+# run output and state
+*.log
+*.db
+*.sqlite*
+output/
+state/
+__pycache__/
+.venv/
+# your own settings belong outside the repo
+/config.toml
+tokens/
+reports/
+logs/
+oauth_client*.json

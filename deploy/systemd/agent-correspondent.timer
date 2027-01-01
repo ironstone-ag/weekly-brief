@@ -1,0 +1,12 @@
+[Unit]
+Description=Weekly brief, Monday 06:00
+
+[Timer]
+# The machine's local time; a time zone name may be added at the end.
+OnCalendar=Mon *-*-* 06:00:00
+Persistent=true
+AccuracySec=1min
+Unit=agent-correspondent.service
+
+[Install]
+WantedBy=timers.target
